@@ -1,6 +1,5 @@
 @prefix herb: <http://example.org/herbier#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 herb:Arbre a rdfs:Class,
@@ -428,8 +427,7 @@ herb:Trefle a herb:Plante ;
     herb:nomScientifique "Trifolium repens" ;
     herb:photo "trefle.jpg" .
 
-herb:appartientA a rdf:Property ;
-    rdfs:domain herb:Plante ;
+herb:appartientA rdfs:domain herb:Plante ;
     rdfs:range herb:Famille .
 
 herb:Amaranthaceae a herb:Famille .
@@ -446,14 +444,12 @@ herb:Poaceae a herb:Famille .
 
 herb:Urticaceae a herb:Famille .
 
-herb:aPourBesoin a rdf:Property,
-        owl:ObjectProperty ;
+herb:aPourBesoin a owl:ObjectProperty ;
     rdfs:domain herb:Plante ;
     rdfs:range herb:Besoin ;
     owl:inverseOf herb:estBesoinDe .
 
-herb:aPourCycle a rdf:Property,
-        owl:FunctionalProperty ;
+herb:aPourCycle a owl:FunctionalProperty ;
     rdfs:domain herb:Plante ;
     rdfs:range herb:Cycle .
 
